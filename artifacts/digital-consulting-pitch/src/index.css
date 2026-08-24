@@ -255,7 +255,7 @@
     box-shadow: 0 0 70px rgba(84, 221, 255, .16);
     animation: breathe 5s ease-in-out infinite;
   }
-  .orbit-core img { width: 52%; border-radius: .6rem; mix-blend-mode: screen; filter: saturate(.95); }
+  .orbit-core img { width: 52%; border-radius: .6rem; mix-blend-mode: normal; filter: saturate(.95); }
   .mini-label { color: var(--mist); font-size: .75rem; letter-spacing: .08em; }
   .nav-rail {
     position: fixed;
@@ -291,7 +291,7 @@
     background: linear-gradient(180deg, rgba(7, 22, 36, .9), rgba(7, 22, 36, 0));
   }
   .top-logo { display: flex; align-items: center; gap: .7rem; color: var(--ink); font-weight: 700; }
-  .top-logo-mark { width: 2.25rem; height: 2.25rem; object-fit: cover; border-radius: .45rem; background: #f8fbfc; }
+  .top-logo-mark { width: 2.25rem; height: 2.25rem; object-fit: contain; border-radius: 0; }
   .top-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(152, 173, 188, .12); }
   .top-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transform-origin: right; transition: transform .2s ease; }
   .eyebrow-line { display: inline-flex; align-items: center; gap: .65rem; color: var(--gold); font-size: .8rem; }

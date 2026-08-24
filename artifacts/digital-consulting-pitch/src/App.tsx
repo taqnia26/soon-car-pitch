@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpLeft, BadgeCheck, BarChart3, CalendarDays, Check, ChevronDown, CircleUserRound, FileCheck2, Gauge, Headphones, LockKeyhole, MessageSquareText, MonitorPlay, Network, Scale, Search, ShieldCheck, Sparkles, Star, UserRound, UsersRound, Video, WalletCards, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowUpLeft, BadgeCheck, BarChart3, CalendarDays, Check, ChevronDown, CircleUserRound, FileCheck2, Gauge, LockKeyhole, MessageSquareText, MonitorPlay, Network, Scale, Search, ShieldCheck, Sparkles, Star, UserRound, UsersRound, Video, WalletCards, XCircle } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -14,20 +14,20 @@ type Icon = typeof Search;
 type Section = { id: string; number: string; title: string; icon: Icon };
 
 const sections: Section[] = [
-  { id: 'cover', number: '٠١', title: 'الغلاف', icon: Sparkles },
-  { id: 'why-now', number: '٠٢', title: 'الفرصة والتحدي', icon: Search },
-  { id: 'vision', number: '٠٣', title: 'الفكرة الجوهرية', icon: Network },
-  { id: 'audiences', number: '٠٤', title: 'الفئات المستهدفة', icon: UsersRound },
-  { id: 'journey', number: '٠٥', title: 'رحلة العميل', icon: ArrowLeft },
-  { id: 'trust', number: '٠٦', title: 'التوثيق والاعتماد', icon: BadgeCheck },
-  { id: 'video-ai', number: '٠٧', title: 'الاتصال المرئي والذكاء الاصطناعي', icon: Video },
-  { id: 'booking', number: '٠٨', title: 'نظام الحجز', icon: CalendarDays },
-  { id: 'model', number: '٠٩', title: 'النموذج المالي', icon: WalletCards },
-  { id: 'quality', number: '١٠', title: 'الثقة والجودة', icon: Star },
-  { id: 'admin', number: '١١', title: 'لوحة تحكم الإدارة', icon: Gauge },
-  { id: 'security', number: '١٢', title: 'الأمان وحماية البيانات', icon: LockKeyhole },
-  { id: 'expansion', number: '١٣', title: 'خطة التوسع', icon: BarChart3 },
-  { id: 'closing', number: '١٤', title: 'الخاتمة', icon: ArrowUpLeft },
+  { id: 'cover', number: '01', title: 'الغلاف', icon: Sparkles },
+  { id: 'why-now', number: '02', title: 'الفرصة والتحدي', icon: Search },
+  { id: 'vision', number: '03', title: 'الفكرة الجوهرية', icon: Network },
+  { id: 'audiences', number: '04', title: 'الفئات المستهدفة', icon: UsersRound },
+  { id: 'journey', number: '05', title: 'رحلة العميل', icon: ArrowLeft },
+  { id: 'trust', number: '06', title: 'التوثيق والاعتماد', icon: BadgeCheck },
+  { id: 'video-ai', number: '07', title: 'الاتصال المرئي والذكاء الاصطناعي', icon: Video },
+  { id: 'booking', number: '08', title: 'نظام الحجز', icon: CalendarDays },
+  { id: 'model', number: '09', title: 'النموذج المالي', icon: WalletCards },
+  { id: 'quality', number: '10', title: 'الثقة والجودة', icon: Star },
+  { id: 'admin', number: '11', title: 'لوحة تحكم الإدارة', icon: Gauge },
+  { id: 'security', number: '12', title: 'الأمان وحماية البيانات', icon: LockKeyhole },
+  { id: 'expansion', number: '13', title: 'خطة التوسع', icon: BarChart3 },
+  { id: 'closing', number: '14', title: 'الخاتمة', icon: ArrowUpLeft },
 ];
 
 function NetworkBackdrop() {
@@ -103,7 +103,7 @@ function TopBar({ progress, onHome }: { progress: number; onHome: () => void }) 
   return (
     <header className="topbar">
       <button type="button" className="top-logo" onClick={onHome} data-testid="button-home">
-        <img className="top-logo-mark" src="/brand/mark.jpg" alt="شركة التقنية" />
+        <img className="top-logo-mark" src="/brand/mark.png" alt="شركة التقنية" />
         <span>نصنع معك المستقبل</span>
       </button>
       <div className="mini-label">عرض تفاعلي</div>
@@ -208,7 +208,7 @@ function Cover({ onNext }: { onNext: () => void }) {
         <Reveal delay={.18} className="order-1 flex justify-center lg:order-2">
           <div className="hero-orbit">
             <div className="orbit-core">
-              <img src="/brand/mark.jpg" alt="شركة التقنية" />
+               <img src="/brand/mark.png" alt="شركة التقنية" />
             </div>
           </div>
         </Reveal>
@@ -226,7 +226,7 @@ function WhyNow() {
   return <SectionFrame section={section}>
     <HeaderBlock section={section} intro="لماذا هذه المنصة، ولماذا الآن؟" />
     <Reveal delay={.12} className="mt-8 max-w-5xl border-r border-[rgba(84,221,255,.35)] pr-5">
-      <p className="reading-copy">ثلاث مشاكل: (١) بطء الوصول للخبير المناسب — الحجز التقليدي يحتاج أياماً. (٢) تشتت مقدمي الخدمة — الأطباء والمحامون والمستشارون موزعون بلا واجهة رقمية موحدة. (٣) محدودية جغرافية — أفضل الخبراء بمدينة أو بلد آخر والعميل يخسر الفرصة لمجرد بُعد المسافة.</p>
+       <p className="reading-copy">ثلاث مشاكل: (1) بطء الوصول للخبير المناسب — الحجز التقليدي يحتاج أياماً. (2) تشتت مقدمي الخدمة — الأطباء والمحامون والمستشارون موزعون بلا واجهة رقمية موحدة. (3) محدودية جغرافية — أفضل الخبراء بمدينة أو بلد آخر والعميل يخسر الفرصة لمجرد بُعد المسافة.</p>
     </Reveal>
     <div className="mt-12 grid gap-4 md:grid-cols-3">
       {[
@@ -236,7 +236,7 @@ function WhyNow() {
       ].map((item, index) => {
         const ItemIcon = item.icon;
         return <Reveal key={item.title} delay={.16 + index * .11} className="glass-card p-6 md:p-7">
-          <div className="mb-7 flex items-center justify-between"><span className="icon-chip"><ItemIcon size={21} /></span><span className="text-4xl font-extrabold text-[rgba(84,221,255,.18)]">{['٠١', '٠٢', '٠٣'][index]}</span></div>
+          <div className="mb-7 flex items-center justify-between"><span className="icon-chip"><ItemIcon size={21} /></span><span className="text-4xl font-extrabold text-[rgba(84,221,255,.18)]">{['01', '02', '03'][index]}</span></div>
           <h3 className="text-xl font-bold text-[var(--ink)]">{item.title}</h3>
           <p className="reading-copy mt-4">{item.text}</p>
         </Reveal>;
@@ -288,14 +288,14 @@ function Audiences() {
 function Journey() {
   const section = sections[4];
   const steps = [
-    ['١', 'تصفح واختيار', 'بحث ذكي بالتخصص والتقييم', Search],
-    ['٢', 'الحجز', 'موعد مجدول أو استشارة فورية', CalendarDays],
-    ['٣', 'الدفع الآمن', 'بوابات دفع محلية', WalletCards],
-    ['٤', 'الجلسة المرئية', 'غرفة اتصال مدمجة ومحمية', Video],
-    ['٥', 'التقييم', 'بناء الثقة', Star],
+    ['1', 'تصفح واختيار', 'بحث ذكي بالتخصص والتقييم', Search],
+    ['2', 'الحجز', 'موعد مجدول أو استشارة فورية', CalendarDays],
+    ['3', 'الدفع الآمن', 'بوابات دفع محلية', WalletCards],
+    ['4', 'الجلسة المرئية', 'غرفة اتصال مدمجة ومحمية', Video],
+    ['5', 'التقييم', 'بناء الثقة', Star],
   ] as const;
   return <SectionFrame section={section}>
-    <HeaderBlock section={section} intro="١. تصفح واختيار (بحث ذكي بالتخصص والتقييم) ← ٢. الحجز (موعد مجدول أو استشارة فورية) ← ٣. الدفع الآمن (بوابات دفع محلية) ← ٤. الجلسة المرئية (غرفة اتصال مدمجة ومحمية) ← ٥. التقييم (بناء الثقة)." />
+     <HeaderBlock section={section} intro="1. تصفح واختيار (بحث ذكي بالتخصص والتقييم) ← 2. الحجز (موعد مجدول أو استشارة فورية) ← 3. الدفع الآمن (بوابات دفع محلية) ← 4. الجلسة المرئية (غرفة اتصال مدمجة ومحمية) ← 5. التقييم (بناء الثقة)." />
     <div className="mt-12 grid gap-3 md:grid-cols-5">
       {steps.map(([number, title, text, ItemIcon], index) => <Reveal key={number} delay={.13 + index * .1} className="relative">
         <div className="glass-card h-full p-5 md:p-5">
@@ -402,7 +402,7 @@ function Admin() {
     <Reveal delay={.15} className="glass-card mt-11 p-7 md:p-10">
       <div className="mb-9 flex items-center gap-4"><div className="icon-chip"><Gauge size={24} /></div><div><div className="text-xs text-[var(--gold)]">مركز القيادة</div><h3 className="text-2xl font-bold">رؤية كاملة من مكان واحد</h3></div></div>
       <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-        {['اعتماد الخبراء', 'إدارة الجلسات وحل النزاعات الفورية', 'التسويات المالية والتقارير', 'إدارة المحتوى بلا كود', 'إدارة العملاء والدعم', 'تقارير أداء ونمو شهري'].map((text, index) => <div key={text} className="flex items-start gap-3 border-t border-[var(--line)] pt-4"><Check className="mt-1 shrink-0 text-[var(--cyan)]" size={18} /><span className="reading-copy">{text}</span><span className="mr-auto text-xs text-[var(--gold)]">{['٠١', '٠٢', '٠٣', '٠٤', '٠٥', '٠٦'][index]}</span></div>)}
+         {['اعتماد الخبراء', 'إدارة الجلسات وحل النزاعات الفورية', 'التسويات المالية والتقارير', 'إدارة المحتوى بلا كود', 'إدارة العملاء والدعم', 'تقارير أداء ونمو شهري'].map((text, index) => <div key={text} className="flex items-start gap-3 border-t border-[var(--line)] pt-4"><Check className="mt-1 shrink-0 text-[var(--cyan)]" size={18} /><span className="reading-copy">{text}</span><span className="mr-auto text-xs text-[var(--gold)]">{['01', '02', '03', '04', '05', '06'][index]}</span></div>)}
       </div>
     </Reveal>
   </SectionFrame>;
@@ -435,7 +435,7 @@ function Expansion() {
         ['المرحلة الثانية', 'تطبيقات iOS و Android أصلية لتسهيل الوصول وزيادة التفاعل.'],
         ['البنية التحتية', 'بنية سحابية قابلة للتوسع تستوعب آلاف الجلسات المتزامنة.'],
       ].map(([title, text], index) => <Reveal key={title} delay={.12 + index * .11} className="glass-card flex flex-col gap-5 p-6 md:flex-row md:items-center md:gap-9 md:p-7">
-        <div className="flex shrink-0 items-center gap-4 md:w-52"><span className="text-4xl font-extrabold text-[var(--gold)]">{['٠١', '٠٢', '٠٣'][index]}</span><div className="h-px w-8 bg-[var(--gold)] opacity-60" /><h3 className="font-bold">{title}</h3></div><p className="reading-copy text-lg">{text}</p>
+         <div className="flex shrink-0 items-center gap-4 md:w-52"><span className="text-4xl font-extrabold text-[var(--gold)]">{['01', '02', '03'][index]}</span><div className="h-px w-8 bg-[var(--gold)] opacity-60" /><h3 className="font-bold">{title}</h3></div><p className="reading-copy text-lg">{text}</p>
       </Reveal>)}
     </div>
   </SectionFrame>;
@@ -446,10 +446,9 @@ function Closing() {
   return <SectionFrame section={section}>
     <div className="mx-auto max-w-4xl text-center">
       <Reveal><div className="section-kicker justify-center"><span>{section.number}</span><span>{section.title}</span></div></Reveal>
-      <Reveal delay={.1}><img src="/brand/lockup.jpg" alt="شركة التقنية — نصنع معك المستقبل" className="mx-auto mt-10 w-[min(100%,430px)] rounded-lg bg-[#f7fafb] p-3" /></Reveal>
+       <Reveal delay={.1}><img src="/brand/lockup.png" alt="شركة التقنية — نصنع معك المستقبل" className="mx-auto mt-10 w-[min(100%,430px)]" /></Reveal>
       <Reveal delay={.2}><h2 className="mt-12 text-[clamp(2.25rem,5.5vw,5.3rem)] font-extrabold leading-[1.25] tracking-[-.065em] text-[var(--ink)]">لنصنع معًا مستقبل الاستشارات الرقمية</h2></Reveal>
       <Reveal delay={.3}><p className="mx-auto mt-7 max-w-2xl text-lg leading-loose text-[var(--mist)]">منصة واحدة، تجربة متكاملة، وثقة كاملة بين العميل والخبير أينما كانا.</p></Reveal>
-      <Reveal delay={.4} className="mt-10"><a href="mailto:contact@example.com?subject=عرض%20المنصة%20الذكية" className="solid-button" data-testid="link-contact"><Headphones size={19} /> تواصل معنا</a></Reveal>
       <Reveal delay={.5}><div className="mt-14 text-sm text-[var(--mist)]">شركة التقنية · نصنع معك المستقبل</div></Reveal>
     </div>
   </SectionFrame>;
