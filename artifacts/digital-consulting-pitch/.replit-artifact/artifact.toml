@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "منصة الاستشارات الرقمية — عرض تفاعلي"
+description = "عرض ويب تفاعلي عربي بالكامل لمنصة ذكية تربط العملاء بالخبراء عبر الاستشارات المرئية المباشرة، مخصص للعرض أمام عميل أو مستثمر."
+version = "1.0.0"
+id = "artifacts/digital-consulting-pitch"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24363
+
+[services.development]
+run = "pnpm --filter @workspace/digital-consulting-pitch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/digital-consulting-pitch", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/digital-consulting-pitch/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24363"
+BASE_PATH = "/"
