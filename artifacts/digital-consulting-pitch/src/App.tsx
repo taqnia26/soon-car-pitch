@@ -103,7 +103,7 @@ function TopBar({ progress, onHome }: { progress: number; onHome: () => void }) 
   return (
     <header className="topbar">
       <button type="button" className="top-logo" onClick={onHome} data-testid="button-home">
-        <img className="top-logo-mark" src="/brand/mark.png" alt="شركة التقنية" />
+        <img className="top-logo-mark" src="/brand/mark-clean.png" alt="شركة نخبة التقنية" />
         <span>نصنع معك المستقبل</span>
       </button>
       <div className="mini-label">عرض تفاعلي</div>
@@ -208,7 +208,7 @@ function Cover({ onNext }: { onNext: () => void }) {
         <Reveal delay={.18} className="order-1 flex justify-center lg:order-2">
           <div className="hero-orbit">
             <div className="orbit-core">
-               <img src="/brand/mark.png" alt="شركة التقنية" />
+               <img src="/brand/mark-clean.png" alt="شركة نخبة التقنية" />
             </div>
           </div>
         </Reveal>
@@ -446,10 +446,10 @@ function Closing() {
   return <SectionFrame section={section}>
     <div className="mx-auto max-w-4xl text-center">
       <Reveal><div className="section-kicker justify-center"><span>{section.number}</span><span>{section.title}</span></div></Reveal>
-       <Reveal delay={.1}><img src="/brand/lockup.png" alt="شركة التقنية — نصنع معك المستقبل" className="mx-auto mt-10 w-[min(100%,430px)]" /></Reveal>
+       <Reveal delay={.1}><img src="/brand/lockup-clean.png" alt="شركة نخبة التقنية — نصنع معك المستقبل" className="mx-auto mt-10 block h-auto w-[min(100%,430px)] object-contain" /></Reveal>
       <Reveal delay={.2}><h2 className="mt-12 text-[clamp(2.25rem,5.5vw,5.3rem)] font-extrabold leading-[1.25] tracking-[-.065em] text-[var(--ink)]">لنصنع معًا مستقبل الاستشارات الرقمية</h2></Reveal>
       <Reveal delay={.3}><p className="mx-auto mt-7 max-w-2xl text-lg leading-loose text-[var(--mist)]">منصة واحدة، تجربة متكاملة، وثقة كاملة بين العميل والخبير أينما كانا.</p></Reveal>
-      <Reveal delay={.5}><div className="mt-14 text-sm text-[var(--mist)]">شركة التقنية · نصنع معك المستقبل</div></Reveal>
+      <Reveal delay={.5}><div className="mt-14 text-sm text-[var(--mist)]">شركة نخبة التقنية · نصنع معك المستقبل</div></Reveal>
     </div>
   </SectionFrame>;
 }
